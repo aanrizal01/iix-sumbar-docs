@@ -26,7 +26,6 @@ REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 REQUIRED_FILES = [
     "README.md",
-    "CNAME",
     "LICENSE",
     "mkdocs.yml",
     "docs/index.md",

@@ -2,7 +2,7 @@
 # ============================================================================
 # IIX-Sumbar — Skrip Publik Audit Kebersihan Port Layer 2 (Quarantine VLAN)
 # ============================================================================
-# Acuan Dokumen : https://docs.iix-sumbar.id/onboarding-quarantine/
+# Acuan Dokumen : https://aanrizal01.github.io/iix-sumbar-docs/onboarding-quarantine/
 # Tujuan        : Memungkinkan engineer member melakukan uji mandiri (self-check)
 #                 di lab serta memverifikasi port menghasilkan 0 paket terlarang
 #                 (STP/LLDP/CDP/MNDP/DHCP/DHCPv6/IPv6 RA/IGP/non-whitelist

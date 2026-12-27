@@ -2,7 +2,7 @@
 
 **`IIX-Sumbar` (Indonesia Internet Exchange — Pengurus Wilayah APJII Sumatera Barat)** adalah infrastruktur pertukaran trafik internet regional yang netral dan dikelola bersama oleh **Pengurus Wilayah APJII Sumatera Barat**.
 
-Portal dokumentasi ini (`docs.iix-sumbar.id`) menyediakan panduan teknis publik, kebijakan penggunaan (*Acceptable Use Policy*), standar konfigurasi Layer 2 & Layer 3, panduan BGP Communities, prosedur *onboarding* melalui *Quarantine VLAN*, serta informasi operasional NOC dan SLA bagi seluruh calon anggota maupun anggota aktif.
+Portal dokumentasi ini (`https://aanrizal01.github.io/iix-sumbar-docs/`) menyediakan panduan teknis publik, kebijakan penggunaan (*Acceptable Use Policy*), standar konfigurasi Layer 2 & Layer 3, panduan BGP Communities, prosedur *onboarding* melalui *Quarantine VLAN*, serta informasi operasional NOC dan SLA bagi seluruh calon anggota maupun anggota aktif.
 
 ---
 
@@ -46,8 +46,8 @@ Daftar anggota aktif yang berstatus `Connected` pada Peering LAN produksi dipubl
 
 | Layanan | URL | Keterangan |
 | --- | --- | --- |
-| **Portal Dokumentasi (ID)** | [https://docs.iix-sumbar.id](https://docs.iix-sumbar.id) | Dokumentasi teknis & SOP publik `IIX-Sumbar` (Bahasa Indonesia) |
-| **Documentation Portal (EN)** | [https://docs.iix-sumbar.id/en/](https://docs.iix-sumbar.id/en/) | Official public technical documentation in English |
+| **Portal Dokumentasi (ID)** | [https://aanrizal01.github.io/iix-sumbar-docs/](https://aanrizal01.github.io/iix-sumbar-docs/) | Dokumentasi teknis & SOP publik `IIX-Sumbar` (Bahasa Indonesia) |
+| **Documentation Portal (EN)** | [https://aanrizal01.github.io/iix-sumbar-docs/en/](https://aanrizal01.github.io/iix-sumbar-docs/en/) | Official public technical documentation in English |
 | **Repositori GitHub** | [https://github.com/aanrizal01/iix-sumbar-docs](https://github.com/aanrizal01/iix-sumbar-docs) | Sumber dokumentasi publik & skrip *self-check* |
 | **Portal & Looking Glass** | [https://portal.iix-sumbar.id/lg](https://portal.iix-sumbar.id/lg) | Status sesi BGP, rute diterima, dan alasan penolakan RPKI/IRR (`Birdseye` read-only) |
 | **IX-F Member Export JSON** | [https://portal.iix-sumbar.id/api/v4/member-export/ixf/1.0](https://portal.iix-sumbar.id/api/v4/member-export/ixf/1.0) | Daftar anggota aktif produksi berformat standar IX-F untuk automasi & PeeringDB |

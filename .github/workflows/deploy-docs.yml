@@ -42,9 +42,6 @@ jobs:
       - name: Build static portal (strict mode)
         run: mkdocs build --strict
 
-      - name: Attach custom domain CNAME
-        run: cp CNAME site/CNAME
-
       - name: Upload GitHub Pages artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
