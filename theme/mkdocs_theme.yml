@@ -1,0 +1,3 @@
+static_templates: []
+include_search_page: false
+search_index_only: true

@@ -1,0 +1,24 @@
+# Hasil build portal statis
+site/
+_site/
+
+# Cache Python & MkDocs
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# File editor & OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# File lingkungan lokal & kredensial (dilarang keras masuk repo publik)
+.env
+.env.*
+*.local
+*.key
+*.pem
+*.pcap
+*.pcapng

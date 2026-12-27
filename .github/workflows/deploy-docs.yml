@@ -1,0 +1,64 @@
+name: Lint & Deploy Public Docs (GitHub Pages)
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages-iix-sumbar-docs"
+  cancel-in-progress: false
+
+jobs:
+  lint-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run public security, neutrality & UI guardrail linter
+        run: python3 tools/lint-public-docs.py
+
+      - name: Validate public Quarantine audit script syntax
+        run: bash -n tools/audit-quarantine.sh
+
+      - name: Install MkDocs
+        run: pip install --no-cache-dir mkdocs==1.6.1
+
+      - name: Build static portal (strict mode)
+        run: mkdocs build --strict
+
+      - name: Attach custom domain CNAME
+        run: cp CNAME site/CNAME
+
+      - name: Upload GitHub Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./site
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: lint-and-build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

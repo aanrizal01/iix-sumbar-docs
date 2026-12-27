@@ -1,0 +1,42 @@
+site_name: IIX-Sumbar Docs
+site_description: Dokumentasi teknis publik resmi IIX-Sumbar (Indonesia Internet Exchange — Pengurus Wilayah APJII Sumatera Barat).
+site_author: Pengurus Wilayah APJII Sumatera Barat
+site_url: https://docs.iix-sumbar.id/
+repo_name: aanrizal01/iix-sumbar-docs
+repo_url: https://github.com/aanrizal01/iix-sumbar-docs
+copyright: Pengurus Wilayah APJII Sumatera Barat (IIX-Sumbar)
+
+theme:
+  name: null
+  custom_dir: theme
+  locale: id
+
+plugins:
+  - search:
+      lang:
+        - en
+      separator: '[\s\-\._/]+'
+
+markdown_extensions:
+  - tables
+  - fenced_code
+  - attr_list
+  - toc:
+      permalink: "#"
+      toc_depth: 3
+
+nav:
+  - id:
+      - Ringkasan: index.md
+      - Acceptable Use Policy (AUP): aup.md
+      - Standar Teknis L2 & L3: technical-standards.md
+      - Panduan BGP Communities: bgp-communities.md
+      - Onboarding & Quarantine VLAN: onboarding-quarantine.md
+      - NOC, Maintenance & SLA: noc-and-sla.md
+  - en:
+      - Overview: en/index.md
+      - Acceptable Use Policy (AUP): en/aup.md
+      - Layer 2 & Layer 3 Standards: en/technical-standards.md
+      - BGP Communities Guide: en/bgp-communities.md
+      - Onboarding & Quarantine VLAN: en/onboarding-quarantine.md
+      - NOC, Maintenance & SLA: en/noc-and-sla.md
