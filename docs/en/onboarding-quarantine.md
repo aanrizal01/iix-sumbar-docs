@@ -64,7 +64,7 @@ During quarantine (`24–72` hours; minimum `4` hours for emergency reconnection
 | **Pure `MTU 1500` Test** | `ping -M do -s 1472` (IPv4) & `ping6 -s 1452` (IPv6) | `0%` packet loss, no fragmentation |
 | **Test BGP Session** | Prefix announcements to quarantine test host | IRR & RPKI Valid, `0` bogons, `0` default routes |
 
-> **Quarantine Test Subnets (Phase 0):** Node 1 (`Pekanbaru`) uses documentation space `198.51.100.0/24` & `2001:db8:999:1::/64`; Node 2 (`Padang City`) uses `203.0.113.0/24` & `2001:db8:999:2::/64`. Specific test IPs and gateways are issued by NOC once your onboarding ticket is approved.
+> **Quarantine Test Subnets (Phase 0):** Node 1 (`Payakumbuh City`) uses documentation space `198.51.100.0/24` & `2001:db8:999:1::/64`; Node 2 (`Padang City`) uses `203.0.113.0/24` & `2001:db8:999:2::/64`. Specific test IPs and gateways are issued by NOC once your onboarding ticket is approved.
 
 ---
 
@@ -124,4 +124,4 @@ After NOC signs off on the *Quarantine VLAN* audit:
 1. NOC statically locks your `1` verified router MAC address on switch port-security and moves the port from `VLAN 999` to **`VLAN 100`**.
 2. Your engineer updates the router interface to the assigned production IPv4/IPv6 Peering LAN addresses and enables Dual-Stack eBGP sessions to **`RS1`** and **`RS2`**.
 3. NOC updates port status to `Connected`, triggering automatic Route Server synchronization.
-4. Final verification: both Dual-Stack BGP sessions reach `Established`, accepted routes appear in the [`IIX-Sumbar` Looking Glass](https://portal.iix-sumbar.id/lg), and your membership entry is automatically published in **IX-F Member Export JSON**.
+4. Final verification: both Dual-Stack BGP sessions reach `Established`, accepted routes appear in the **`IIX-Sumbar` Looking Glass (`Birdseye`)**, and your membership entry is automatically published in **IX-F Member Export JSON**.

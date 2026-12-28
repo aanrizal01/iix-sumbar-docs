@@ -40,9 +40,8 @@
       </div>
       <div class="topbar-right">
         <nav class="topbar-links" aria-label="{% if is_en %}Public service links{% else %}Tautan layanan publik{% endif %}">
-          <a href="https://portal.iix-sumbar.id/lg" target="_blank" rel="noopener noreferrer">Looking Glass</a>
-          <a href="https://portal.iix-sumbar.id/api/v4/member-export/ixf/1.0" target="_blank" rel="noopener noreferrer">IX-F JSON</a>
-          <a href="https://www.peeringdb.com/fac/11842" target="_blank" rel="noopener noreferrer">PeeringDB</a>
+          <a href="https://www.peeringdb.com" target="_blank" rel="noopener noreferrer">PeeringDB</a>
+          <a href="{{ config.repo_url }}/blob/main/tools/audit-quarantine.sh" target="_blank" rel="noopener noreferrer">audit-quarantine.sh</a>
           <a href="{{ config.repo_url }}" target="_blank" rel="noopener noreferrer">GitHub</a>
         </nav>
         <nav class="lang-switch" aria-label="{% if is_en %}Language{% else %}Bahasa{% endif %}">

@@ -99,7 +99,19 @@ FORBIDDEN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ),
     (
         "Internal OOB Management VLAN reference (VLAN 900)",
-        re.compile(r"(?i)\bVLAN\s*900\b|\bOOB_(?:PKU|PDG)_SUBNET\b"),
+        re.compile(r"(?i)\bVLAN\s*900\b|\bOOB_(?:PYK|PKU|PDG)_SUBNET\b"),
+    ),
+    (
+        "Unowned/placeholder domain (iix-sumbar.id)",
+        re.compile(r"(?i)\biix-sumbar\.id\b"),
+    ),
+    (
+        "Deprecated out-of-province node reference (Pekanbaru / neuCentrIX / fac/11842)",
+        re.compile(r"(?i)\b(?:Pekanbaru|neuCentrIX|PKU)\b|fac/11842"),
+    ),
+    (
+        "Internal POP map link leak",
+        re.compile(r"(?i)maps\.app\.goo\.gl"),
     ),
     (
         "Internal letters directory reference",

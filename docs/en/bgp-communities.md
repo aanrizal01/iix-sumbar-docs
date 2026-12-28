@@ -27,9 +27,9 @@ Attach these communities when advertising prefixes to `RS1` and `RS2` to control
 
 | Large Community (`RFC 8092`) | Informational Meaning |
 | --- | --- |
-| `<RS_ASN>:1000:1` | Route originated from a member connected at **Node 1 (`Pekanbaru`)**. |
+| `<RS_ASN>:1000:1` | Route originated from a member connected at **Node 1 (`Payakumbuh City` — Phase 1 Pilot)**. |
 | `<RS_ASN>:1000:2` | Route originated from a member connected at **Node 2 (`Padang City`)**. |
-| `<RS_ASN>:1000:<NODE_ID>` | Reserved (`3` and above) for future regional West Sumatra expansion nodes (such as `Bukittinggi` / `Payakumbuh`) upon activation. |
+| `<RS_ASN>:1000:<NODE_ID>` | Reserved (`3` and above) for future regional West Sumatra expansion nodes (such as **`Bukittinggi`** / **`Solok`** corridor) upon activation. |
 | `<RS_ASN>:1001:1` | Validation state **RPKI Valid**. |
 | `<RS_ASN>:1001:2` | Validation state **RPKI Unknown** *(all `RPKI Invalid` routes are dropped automatically at the Route Server)*. |
 
@@ -100,7 +100,7 @@ add chain=IIX-SUMBAR-OUT rule="if (afi ipv6 && dst in MY-PREFIX-V6 && dst-len ==
 add chain=IIX-SUMBAR-OUT rule="reject;"
 
 # ----------------------------------------------------------------------------
-# 5. eBGP Sessions to RS1 (Pekanbaru) & RS2 (Padang)
+# 5. eBGP Sessions to RS1 (Payakumbuh) & RS2 (Padang)
 # ----------------------------------------------------------------------------
 /routing bgp template
 add name=IIX-SUMBAR as=64512 router-id=198.51.100.1 \
@@ -538,7 +538,7 @@ template bgp iix_sumbar_rs6 {
     };
 }
 
-protocol bgp rs1_pku_v4 from iix_sumbar_rs {
+protocol bgp rs1_pyk_v4 from iix_sumbar_rs {
     neighbor 192.0.2.253 as RS_ASN;
 }
 
@@ -546,7 +546,7 @@ protocol bgp rs2_pdg_v4 from iix_sumbar_rs {
     neighbor 192.0.2.254 as RS_ASN;
 }
 
-protocol bgp rs1_pku_v6 from iix_sumbar_rs6 {
+protocol bgp rs1_pyk_v6 from iix_sumbar_rs6 {
     neighbor 2001:db8:100::253 as RS_ASN;
 }
 

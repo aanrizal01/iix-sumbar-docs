@@ -31,7 +31,7 @@ Day-to-day operations of `IIX-Sumbar` are carried out by a **neutral multi-opera
 - **Emergency Security Maintenance** *(critical zero-day remediation)*: minimum **`2` hours** advance notice, prioritizing hitless traffic drain.
 
 ### 2.2 Mandatory *Graceful Shutdown* Procedure (`RFC 8326`)
-Maintenance on **`RS1`** (Node 1 Pekanbaru) and **`RS2`** (Node 2 Padang) is **never performed simultaneously**. Standard NOC execution steps:
+Maintenance on **`RS1`** (Node 1 Payakumbuh City) and **`RS2`** (Node 2 Padang City) is **never performed simultaneously**. Standard NOC execution steps:
 
 1. **Pre-Flight Verification:** Confirm the companion Route Server is healthy (`Established` with members and RPKI synchronized) and save a rollback configuration snapshot.
 2. **Activate `65535:0`:** Tag all outbound routes from the target Route Server with Well-Known Community **`65535:0` (`GRACEFUL_SHUTDOWN`)**.
@@ -69,7 +69,7 @@ A disconnected port **cannot be restored directly to `VLAN 100`**. The member mu
 | Severity | Incident Definition | Target Initial Response (MTTA) | Target Restoration (MTTR) |
 | :---: | --- | :---: | :---: |
 | **P1 (Critical)** | Complete Peering LAN outage on a node, core switch failure, both Route Servers down, or fabric-wide broadcast storm | `<= 15 minutes` | `<= 2 hours` |
-| **P2 (High)** | Inter-node trunk outage (`Pekanbaru <-> Padang`), single Route Server (`RS1`/`RS2`) down, or RPKI validator sync failure `> 2` hours | `<= 30 minutes` | `<= 4 hours` |
+| **P2 (High)** | Inter-node trunk outage (`Payakumbuh <-> Padang`), single Route Server (`RS1`/`RS2`) down, or RPKI validator sync failure `> 2` hours | `<= 30 minutes` | `<= 4 hours` |
 | **P3 (Medium)** | Single member port fault, SFP/SFP+ DOM optical degradation, single port-security violation, or portal/graphing disruption | `<= 2 hours` | `<= 8 hours` |
 | **P4 (Low)** | Onboarding requests, planned MAC changes, PeeringDB/IRR updates, or general technical inquiries | `<= 1 business day` | `<= 3 business days` |
 

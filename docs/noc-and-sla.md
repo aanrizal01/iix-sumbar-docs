@@ -31,7 +31,7 @@ Operasional harian `IIX-Sumbar` dijalankan oleh **Tim NOC Bersama** yang bersifa
 - **Maintenance Keamanan Darurat** *(patching kerentanan zero-day kritis)*: pemberitahuan minimal **`2` jam** sebelum eksekusi dengan mengutamakan pengalihan trafik tanpa gangguan.
 
 ### 2.2 Prosedur Wajib *Graceful Shutdown* (`RFC 8326`)
-Pemeliharaan pada **`RS1`** (Node 1 Pekanbaru) dan **`RS2`** (Node 2 Padang) **tidak pernah dilakukan secara bersamaan**. Urutan eksekusi standar NOC:
+Pemeliharaan pada **`RS1`** (Node 1 Kota Payakumbuh) dan **`RS2`** (Node 2 Kota Padang) **tidak pernah dilakukan secara bersamaan**. Urutan eksekusi standar NOC:
 
 1. **Verifikasi Pra-Eksekusi:** Memastikan Route Server pasangan dalam kondisi sehat (`Established` dengan mayoritas anggota dan validasi RPKI tersinkronisasi) serta menyimpan *snapshot* konfigurasi untuk *rollback*.
 2. **Aktivasi Community `65535:0`:** Route Server target menyematkan Well-Known Community **`65535:0` (`GRACEFUL_SHUTDOWN`)** pada seluruh rute keluar.
@@ -69,7 +69,7 @@ Port yang terkena *Emergency Disconnect* **tidak dapat langsung diaktifkan kemba
 | Tingkat | Definisi Insiden | Target Respon Awal (MTTA) | Target Pemulihan (MTTR) |
 | :---: | --- | :---: | :---: |
 | **P1 (Kritis)** | Gangguan total Peering LAN pada 1 node, switch utama down, kedua Route Server down, atau broadcast storm massal | `<= 15 menit` | `<= 2 jam` |
-| **P2 (Tinggi)** | Gangguan trunk antar-node (`Pekanbaru <-> Padang`), salah satu Route Server (`RS1`/`RS2`) down, atau validator RPKI gagal sinkronisasi `> 2` jam | `<= 30 menit` | `<= 4 jam` |
+| **P2 (Tinggi)** | Gangguan trunk antar-node (`Payakumbuh <-> Padang`), salah satu Route Server (`RS1`/`RS2`) down, atau validator RPKI gagal sinkronisasi `> 2` jam | `<= 30 menit` | `<= 4 jam` |
 | **P3 (Menengah)** | Gangguan 1 port anggota, degradasi daya optik SFP/SFP+, pelanggaran port-security tunggal, atau gangguan portal/grafik | `<= 2 jam` | `<= 8 jam` |
 | **P4 (Rendah)** | Permintaan onboarding, perubahan MAC terencana, pembaruan data PeeringDB/IRR, atau permintaan informasi teknis | `<= 1 hari kerja` | `<= 3 hari kerja` |
 

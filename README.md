@@ -1,22 +1,23 @@
 # Dokumentasi Publik Resmi `IIX-Sumbar`
 
-**`IIX-Sumbar` (Indonesia Internet Exchange — Pengurus Wilayah APJII Sumatera Barat)** adalah infrastruktur pertukaran trafik internet regional yang netral dan dikelola bersama oleh **Pengurus Wilayah APJII Sumatera Barat**.
+**`IIX-Sumbar` (Indonesia Internet Exchange — Pengurus Wilayah APJII Sumatera Barat)** adalah infrastruktur pertukaran trafik internet regional yang netral dan dikelola bersama oleh **Pengurus Wilayah APJII Sumatera Barat**, dengan arsitektur **100% Intra-Sumatera Barat**.
 
 Portal dokumentasi ini (`https://aanrizal01.github.io/iix-sumbar-docs/`) menyediakan panduan teknis publik, kebijakan penggunaan (*Acceptable Use Policy*), standar konfigurasi Layer 2 & Layer 3, panduan BGP Communities, prosedur *onboarding* melalui *Quarantine VLAN*, serta informasi operasional NOC dan SLA bagi seluruh calon anggota maupun anggota aktif.
 
 ---
 
-## Ringkasan Arsitektur Multi-Node (`1 Peering LAN Bersama`)
+## Ringkasan Arsitektur Multi-Node (`1 Peering LAN Bersama` — 100% Sumatera Barat)
 
 | Parameter | Spesifikasi Publik |
 | --- | --- |
 | **Pengelola** | Pengurus Wilayah APJII Sumatera Barat (aset bersama, tata kelola netral) |
-| **Model Jaringan** | Multi-Node pada `1 Peering LAN Bersama` (Dual-Stack IPv4 & IPv6) |
-| **Node 1 (Fase 1 Pilot Project)** | `neuCentrIX Pekanbaru` ([PeeringDB fac/11842](https://www.peeringdb.com/fac/11842)) — lokasi *pilot project* awal (bukan node permanen) |
-| **Node 2 (Fase 2 Ekspansi)** | `Kota Padang` (akses langsung ISP Kota Padang, Kampus, dan Pemerintah Daerah) |
-| **Ekspansi Regional Lanjutan** | Terbuka untuk ekspansi node di wilayah tengah Sumatera Barat (seperti `Bukittinggi` dan `Payakumbuh`) serta kota lain sesuai kesiapan fasilitas lintas operator |
+| **Model Jaringan** | Multi-Node pada `1 Peering LAN Bersama` (Dual-Stack IPv4 & IPv6, 100% Intra-Sumatera Barat) |
+| **Node 1 (Fase 1 *Pilot Project*)** | **`Kota Payakumbuh`** — lokasi *pilot* dataran tinggi *inland* Sumatera Barat (*geo-redundant* & bebas risiko tsunami pesisir) |
+| **Node 2 (Fase 2 Ekspansi)** | **`Kota Padang`** — akses langsung ISP Kota Padang, Perguruan Tinggi/Kampus, dan Pemerintah Daerah (*Direct Member*) |
+| **Ekspansi Regional Lanjutan** | Opsi Node 3 **`Bukittinggi`** serta penguatan koridor **`Solok`** (evolusi **EVPN-VXLAN + BGP ECMP + ARP/ND suppression** saat `>= 3` node aktif) |
+| **Interkoneksi Antar-Node** | Rancangan **Dual-Path Ring Sumatera Barat** (`Payakumbuh <-> Kota Padang` via Ring Utara Padang Panjang/Bukittinggi `~3–5 ms` & Ring Selatan Solok/Ombilin) |
 | **MTU Peering LAN** | `1500` byte murni end-to-end |
-| **Route Server** | Active-Active High Availability (`RS1` Pekanbaru & `RS2` Padang), Transparent AS, RPKI ROV Strict, IRR Strict |
+| **Route Server** | Active-Active High Availability (`RS1` Kota Payakumbuh & `RS2` Kota Padang), Transparent AS, RPKI ROV Strict, IRR Strict |
 | **Standar Acuan** | Kebijakan Teknis IIX APJII Pusat, MANRS for IXPs, Euro-IX / IX-F BCP |
 | **Target SLA Ketersediaan** | `>= 99,9%` per node per bulan kalender |
 
@@ -25,8 +26,8 @@ Portal dokumentasi ini (`https://aanrizal01.github.io/iix-sumbar-docs/`) menyedi
 ## Kepatuhan Regulasi Komdigi & Netralitas Ekosistem
 
 1. **100% Pertukaran Trafik Domestik RI:** `IIX-Sumbar` secara ketat hanya memfasilitasi pertukaran trafik domestik Republik Indonesia sesuai batasan izin ISP non-NAP. Anggota dilarang men-transit-kan trafik internasional atau menjembatani trafik antar-IXP melalui port `IIX-Sumbar`.
-2. **Transport Jartup Berizin (`MTU 1500`):** Seluruh sambungan *last-mile* anggota serta trunk Layer 2 antar-node (`Pekanbaru <-> Padang`) wajib menggunakan penyelenggara **Jaringan Tetap Tertutup (Jartup) berizin** yang mendukung `MTU 1500` byte murni end-to-end.
-3. **Tata Kelola Netral & Inklusif:** Netralitas `IIX-Sumbar` mengacu pada tata kelola IXP bersama oleh Pengwil APJII Sumatera Barat serta kesetaraan akses *cross-connect* lintas penyelenggara Jartup (bukan afiliasi pemilik gedung *colocation*). Penempatan Fase 1 di `neuCentrIX Pekanbaru` (`fac/11842`) bersifat sebagai **lokasi *pilot project* awal** berdasarkan kesiapan ekosistem fiber Metro-E anggota eksisting (bukan komitmen node permanen); penetapan lokasi node permanen dan ekspansi di Kota Padang maupun fasilitas lain terbuka bagi data center mana pun yang memenuhi standar teknis serta akses lintas operator. Seluruh direktori keanggotaan resmi diurutkan secara objektif menaik berdasarkan nomor ASN dan menggunakan nama PT/institusi legal sesuai data PeeringDB/APNIC/IDNIC. Layanan pengukuran jaringan lokal (**Ookla Speedtest** dan **nPerf**) di `IIX-Sumbar` bersifat netral dan terbuka setara bagi seluruh server pengukuran milik ISP lokal APJII Sumatera Barat, ISP nasional, maupun operator lintas-wilayah yang beroperasi di Sumatera Barat.
+2. **Transport Jartup Berizin (`MTU 1500`):** Seluruh sambungan *last-mile* anggota serta trunk Layer 2 antar-node (`Payakumbuh <-> Kota Padang` dan node ekspansi regional) wajib menggunakan penyelenggara **Jaringan Tetap Tertutup (Jartup) berizin** yang mendukung `MTU 1500` byte murni end-to-end.
+3. **Tata Kelola Netral & Inklusif:** Netralitas `IIX-Sumbar` mengacu pada tata kelola IXP bersama oleh Pengwil APJII Sumatera Barat, kendali operasional oleh **Tim NOC Multi-Operator**, serta kesetaraan akses *cross-connect* lintas penyelenggara Jartup tanpa diskriminasi teknis maupun komersial. Penempatan lokasi *pilot* dan ekspansi di seluruh Sumatera Barat ditetapkan secara kolektif dan terbuka bagi fasilitas data center yang memenuhi standar teknis. Seluruh direktori keanggotaan resmi diurutkan secara objektif menaik berdasarkan nomor ASN dan menggunakan nama PT/institusi legal sesuai data PeeringDB/APNIC/IDNIC. Layanan pengukuran jaringan lokal (**Ookla Speedtest** dan **nPerf**) di `IIX-Sumbar` bersifat netral dan terbuka setara bagi seluruh server pengukuran milik ISP lokal APJII Sumatera Barat, ISP nasional, maupun operator lintas-wilayah yang beroperasi di Sumatera Barat.
 
 ---
 
@@ -38,21 +39,19 @@ Portal dokumentasi ini (`https://aanrizal01.github.io/iix-sumbar-docs/`) menyedi
 2. **Direct Member:** Perguruan tinggi/kampus, lembaga riset, dan instansi Pemerintah Daerah di Sumatera Barat yang memiliki ASN publik serta blok IP terdaftar.
 3. **Peserta *Open Interconnect*:** ISP Nasional, operator lintas-wilayah yang beroperasi di Sumatera Barat, serta penyedia konten/CDN melalui skema kontribusi port berjenjang (`1G` / `10G` / `100G`) guna mendukung kemandirian operasional infrastruktur bersama Pengwil APJII Sumatera Barat.
 
-Daftar anggota aktif yang berstatus `Connected` pada Peering LAN produksi dipublikasikan secara otomatis dan transparan melalui **IX-F Member Export JSON** dan disinkronkan ke **PeeringDB**.
+Daftar anggota aktif yang berstatus `Connected` pada Peering LAN produksi akan dipublikasikan otomatis dalam format **IX-F Member Export JSON** dan disinkronkan ke **PeeringDB** begitu Fase 1 resmi *go-live*.
 
 ---
 
 ## Tautan Layanan Publik
 
-| Layanan | URL | Keterangan |
+| Layanan | Tautan / Status | Keterangan |
 | --- | --- | --- |
 | **Portal Dokumentasi (ID)** | [https://aanrizal01.github.io/iix-sumbar-docs/](https://aanrizal01.github.io/iix-sumbar-docs/) | Dokumentasi teknis & SOP publik `IIX-Sumbar` (Bahasa Indonesia) |
 | **Documentation Portal (EN)** | [https://aanrizal01.github.io/iix-sumbar-docs/en/](https://aanrizal01.github.io/iix-sumbar-docs/en/) | Official public technical documentation in English |
 | **Repositori GitHub** | [https://github.com/aanrizal01/iix-sumbar-docs](https://github.com/aanrizal01/iix-sumbar-docs) | Sumber dokumentasi publik & skrip *self-check* |
-| **Portal & Looking Glass** | [https://portal.iix-sumbar.id/lg](https://portal.iix-sumbar.id/lg) | Status sesi BGP, rute diterima, dan alasan penolakan RPKI/IRR (`Birdseye` read-only) |
-| **IX-F Member Export JSON** | [https://portal.iix-sumbar.id/api/v4/member-export/ixf/1.0](https://portal.iix-sumbar.id/api/v4/member-export/ixf/1.0) | Daftar anggota aktif produksi berformat standar IX-F untuk automasi & PeeringDB |
-| **PeeringDB — Fasilitas Pilot Fase 1** | [https://www.peeringdb.com/fac/11842](https://www.peeringdb.com/fac/11842) | Lokasi *pilot project* awal (`neuCentrIX Pekanbaru`) |
-| **PeeringDB — Direktori IXP** | [https://www.peeringdb.com](https://www.peeringdb.com) | Profil IXP `IIX-Sumbar` (disinkronkan otomatis dari IX-F JSON saat go-live) |
+| **PeeringDB** | [https://www.peeringdb.com](https://www.peeringdb.com) | Profil resmi `IIX-Sumbar` disinkronkan dari IX-F Member Export JSON saat Fase 1 *go-live* |
+| **Looking Glass (`Birdseye`) & IX-F JSON** | *Disiapkan untuk Fase 1 Go-Live* | URL resmi Looking Glass read-only & endpoint IX-F JSON akan diumumkan NOC saat layanan produksi aktif |
 
 ---
 
@@ -61,7 +60,7 @@ Daftar anggota aktif yang berstatus `Connected` pada Peering LAN produksi dipubl
 | Dokumen | Deskripsi |
 | --- | --- |
 | [Acceptable Use Policy (AUP)](./docs/aup.md) | Aturan penggunaan yang mengikat bagi seluruh calon dan anggota aktif `IIX-Sumbar` |
-| [Standar Teknis Layer 2 & Layer 3](./docs/technical-standards.md) | Port hygiene, `MTU 1500`, `1 port = 1 MAC`, Dual-Stack, MANRS, RPKI ROV Strict, IRR, dan `max-prefix` |
+| [Standar Teknis Layer 2 & Layer 3](./docs/technical-standards.md) | Port hygiene, `MTU 1500`, `1 port = 1 MAC`, LACP, Dual-Stack, MANRS, RPKI ROV Strict, IRR, dan `max-prefix` |
 | [Panduan BGP Communities](./docs/bgp-communities.md) | BGP Large Communities (`RFC 8092`), RTBH Blackhole (`RFC 7999`), Graceful Shutdown (`RFC 8326`), dan contoh konfigurasi router |
 | [Onboarding & Quarantine VLAN](./docs/onboarding-quarantine.md) | Tahapan pendaftaran, syarat IRR/RPKI/PeeringDB, checklist *Quarantine VLAN*, dan uji mandiri lab |
 | [Skrip Audit Mandiri (`audit-quarantine.sh`)](./tools/audit-quarantine.sh) | Skrip `tcpdump` publik untuk menguji kebersihan Layer 2 port router member di lab sebelum cutover |

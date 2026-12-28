@@ -64,7 +64,7 @@ Selama masa karantina (`24–72` jam; minimal `4` jam khusus re-koneksi darurat 
 | **Uji MTU Murni `1500`** | `ping -M do -s 1472` (IPv4) & `ping6 -s 1452` (IPv6) | `0%` packet loss, tanpa fragmentasi |
 | **Uji Sesi BGP** | Pengumuman prefix ke host uji karantina | Sesuai IRR & RPKI Valid, `0` bogon, `0` default route |
 
-> **Subnet Uji Karantina (Fase 0):** Node 1 (`Pekanbaru`) menggunakan ruang dokumentasi `198.51.100.0/24` & `2001:db8:999:1::/64`; Node 2 (`Kota Padang`) menggunakan `203.0.113.0/24` & `2001:db8:999:2::/64`. Alamat IP uji dan gateway karantina spesifik akan dikirimkan NOC saat tiket onboarding disetujui.
+> **Subnet Uji Karantina (Fase 0):** Node 1 (`Kota Payakumbuh`) menggunakan ruang dokumentasi `198.51.100.0/24` & `2001:db8:999:1::/64`; Node 2 (`Kota Padang`) menggunakan `203.0.113.0/24` & `2001:db8:999:2::/64`. Alamat IP uji dan gateway karantina spesifik akan dikirimkan NOC saat tiket onboarding disetujui.
 
 ---
 
@@ -124,4 +124,4 @@ Setelah NOC menyatakan audit *Quarantine VLAN* lulus:
 1. NOC mengunci `1` MAC address resmi router Anda pada *port-security* switch dan memindahkan port dari `VLAN 999` ke **`VLAN 100`**.
 2. Engineer anggota mengganti alamat IP antarmuka ke alokasi Peering LAN produksi IPv4 & IPv6 dan mengaktifkan sesi eBGP ke **`RS1`** dan **`RS2`**.
 3. NOC mengubah status port menjadi `Connected` sehingga konfigurasi `RS1` & `RS2` diperbarui otomatis pada siklus sinkronisasi berikutnya (atau dipicu segera pada jendela cutover).
-4. Verifikasi akhir: kedua sesi BGP Dual-Stack `Established`, prefix tampil berstatus diterima di [Looking Glass `IIX-Sumbar`](https://portal.iix-sumbar.id/lg), dan data keanggotaan otomatis muncul pada **IX-F Member Export JSON**.
+4. Verifikasi akhir: kedua sesi BGP Dual-Stack `Established`, prefix tampil berstatus diterima di **Looking Glass `IIX-Sumbar` (`Birdseye`)**, dan data keanggotaan otomatis terpublikasi pada **IX-F Member Export JSON**.

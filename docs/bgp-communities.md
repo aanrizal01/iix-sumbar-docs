@@ -27,9 +27,9 @@ Route Server `IIX-Sumbar` menyematkan penanda informasional berikut pada rute ya
 
 | Large Community (`RFC 8092`) | Makna Informasional |
 | --- | --- |
-| `<RS_ASN>:1000:1` | Rute berasal dari anggota yang terhubung di **Node 1 (`Pekanbaru`)**. |
+| `<RS_ASN>:1000:1` | Rute berasal dari anggota yang terhubung di **Node 1 (`Kota Payakumbuh` — Pilot Fase 1)**. |
 | `<RS_ASN>:1000:2` | Rute berasal dari anggota yang terhubung di **Node 2 (`Kota Padang`)**. |
-| `<RS_ASN>:1000:<NODE_ID>` | Dicadangkan (`3` dan seterusnya) untuk node ekspansi regional Sumatera Barat (seperti `Bukittinggi` / `Payakumbuh`) saat diaktifkan. |
+| `<RS_ASN>:1000:<NODE_ID>` | Dicadangkan (`3` dan seterusnya) untuk node ekspansi regional Sumatera Barat (seperti **`Bukittinggi`** / koridor **`Solok`**) saat diaktifkan. |
 | `<RS_ASN>:1001:1` | Status validasi **RPKI Valid**. |
 | `<RS_ASN>:1001:2` | Status validasi **RPKI Unknown** *(seluruh rute `RPKI Invalid` ditolak otomatis di Route Server)*. |
 
@@ -111,7 +111,7 @@ add chain=IIX-SUMBAR-OUT rule="if (afi ipv6 && dst in MY-PREFIX-V6 && dst-len ==
 add chain=IIX-SUMBAR-OUT rule="reject;"
 
 # ----------------------------------------------------------------------------
-# 5. Sesi eBGP ke RS1 (Pekanbaru) & RS2 (Padang)
+# 5. Sesi eBGP ke RS1 (Payakumbuh) & RS2 (Padang)
 # ----------------------------------------------------------------------------
 /routing bgp template
 add name=IIX-SUMBAR as=64512 router-id=198.51.100.1 \
@@ -549,7 +549,7 @@ template bgp iix_sumbar_rs6 {
     };
 }
 
-protocol bgp rs1_pku_v4 from iix_sumbar_rs {
+protocol bgp rs1_pyk_v4 from iix_sumbar_rs {
     neighbor 192.0.2.253 as RS_ASN;
 }
 
@@ -557,7 +557,7 @@ protocol bgp rs2_pdg_v4 from iix_sumbar_rs {
     neighbor 192.0.2.254 as RS_ASN;
 }
 
-protocol bgp rs1_pku_v6 from iix_sumbar_rs6 {
+protocol bgp rs1_pyk_v6 from iix_sumbar_rs6 {
     neighbor 2001:db8:100::253 as RS_ASN;
 }
 

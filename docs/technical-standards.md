@@ -15,7 +15,7 @@ Sambil menunggu penerbitan alokasi resmi ASN Route Server dan blok IPv4/IPv6 Pee
 | `<QUARANTINE_VLAN>` | `999` | `Euro-IX BCP` | VLAN Karantina lokal per node untuk onboarding & audit ulang |
 | `<PEERING_IPV4_PREFIX>` | `192.0.2.0/24` | `RFC 5737` | Blok IPv4 Peering LAN produksi |
 | `<PEERING_IPV6_PREFIX>` | `2001:db8:100::/64` | `RFC 3849` | Blok IPv6 Peering LAN produksi |
-| `RS1` (Node 1 — `Pekanbaru`, Pilot Fase 1) | `192.0.2.253` / `2001:db8:100::253` | `RFC 5737` / `3849` | Sesi eBGP Dual-Stack Route Server 1 |
+| `RS1` (Node 1 — `Kota Payakumbuh`, Pilot Fase 1) | `192.0.2.253` / `2001:db8:100::253` | `RFC 5737` / `3849` | Sesi eBGP Dual-Stack Route Server 1 |
 | `RS2` (Node 2 — `Kota Padang`) | `192.0.2.254` / `2001:db8:100::254` | `RFC 5737` / `3849` | Sesi eBGP Dual-Stack Route Server 2 |
 | RTBH Blackhole Next-Hop | `192.0.2.250` / `2001:db8:100::250` | `RFC 7999` | Next-hop *discard* (dipetakan ke static ARP/ND MAC `02:00:de:ad:be:ef`) |
 
@@ -106,16 +106,17 @@ set protocols router-advertisement interface xe-0/0/0.0 no-managed-configuration
 # Jangan aktifkan stanza protocols router-advertisement pada antarmuka IXP
 ```
 
-### 2.4 Interkoneksi Multi-Node & Kepatuhan Transport Jartup
-- Trunk Layer 2 antar-node (`Pekanbaru <-> Kota Padang` serta ekspansi ke node wilayah tengah Sumatera Barat seperti `Bukittinggi` atau `Payakumbuh`) beroperasi di atas layanan Jartup berizin dengan kapasitas transport `MTU >= 1600` byte. Saat topologi berkembang menjadi `>= 3` node aktif atau skala anggota melampaui ambang operasional, fabric berevolusi menuju **EVPN-VXLAN dengan *ARP/ND suppression*** sementara Peering LAN bagi seluruh anggota tetap seragam pada **`MTU 1500`**.
+### 2.4 Interkoneksi Multi-Node & Dual-Path Ring Intra-Sumatera Barat
+- Trunk Layer 2 antar-node (`Kota Payakumbuh <-> Kota Padang` dengan rancangan **Dual-Path Ring Sumatera Barat**: Ring Utara melalui Bukittinggi/Padang Panjang `~3–5 ms` dan Ring Selatan melalui Batusangkar/Ombilin–Solok, serta kesiapan ekspansi Node 3 `Bukittinggi`) beroperasi di atas layanan Jartup berizin dengan kapasitas transport `MTU >= 1600` byte. Saat topologi berkembang menjadi `>= 3` node aktif, mengaktifkan kedua jalur ring secara *Active-Active*, atau melampaui ambang skala anggota, fabric berevolusi menuju **EVPN-VXLAN + BGP ECMP dengan *ARP/ND suppression*** sementara Peering LAN bagi seluruh anggota tetap seragam pada **`MTU 1500`**.
 - `VLAN 999` (*Quarantine VLAN*) bersifat **lokal di setiap node** dan tidak di-extend melintasi trunk antar-kota.
+- **Standar Fisik & LACP:** Koneksi fisik wajib memakai fiber **Single-Mode OS2 LC/UPC** (`1000BASE-LX` / `10GBASE-LR` / `100GBASE-LR4`, tanpa mencampur APC/UPC maupun multimode). Upgrade kapasitas multi-port menggunakan **IEEE 802.3ad LACP mode `Active`** dengan batas tetap `1 LAG = 1 MAC`.
 
 ---
 
 ## 3. Standar Teknis Layer 3 & Keamanan Routing (MANRS)
 
 ### 3.1 Arsitektur Route Server Active-Active HA
-- `IIX-Sumbar` mengoperasikan **2 Route Server secara Active-Active**: **`RS1`** di Node 1 (`Pekanbaru`, Pilot Fase 1) dan **`RS2`** di Node 2 (`Kota Padang`).
+- `IIX-Sumbar` mengoperasikan **2 Route Server secara Active-Active**: **`RS1`** di Node 1 (`Kota Payakumbuh`, Pilot Fase 1) dan **`RS2`** di Node 2 (`Kota Padang`).
 - Setiap anggota **wajib membangun sesi eBGP Dual-Stack (IPv4 dan IPv6)** ke **kedua Route Server** (`RS1` dan `RS2`) secara bersamaan untuk redundansi penuh dan ketahanan *provincial islanding*.
 - **Transparent AS:** Route Server tidak menyisipkan `<RS_ASN>` ke dalam `AS-PATH` rute yang didistribusikan dan mempertahankan `NEXT_HOP` asli dari anggota pengirim (kecuali pada rute RTBH valid).
 - **Nonaktifkan *Enforce First-AS*:** Karena Route Server bekerja dalam mode *Transparent AS*, router anggota wajib menonaktifkan pemeriksaan `bgp enforce-first-as` (Cisco/FRR) atau padanannya pada sesi menuju `RS1` & `RS2`.
@@ -132,7 +133,7 @@ Konfigurasi Route Server `IIX-Sumbar` dihasilkan secara otomatis setiap `4–6` 
 | **Bogon & Prefix Length Guard** | Menolak ASN bogon/privat, IP bogon, blok Peering LAN `IIX-Sumbar`, *default route* (`0.0.0.0/0`, `::/0`), serta prefix di luar rentang **`/8`–`/24` (IPv4)** dan **`/12`–`/48` (IPv6)** (kecuali `/32` & `/128` untuk RTBH sah). |
 | **Max-Prefix Enforcement** | Batas maksimum prefix per sesi ditarik otomatis dari profil **PeeringDB** (`info_prefixes4` dan `info_prefixes6`) ditambah margin operasional terukur. Pelanggaran batas memicu pemblokiran/penahanan sesi otomatis untuk melindungi router anggota lain. |
 | **AS-PATH Hygiene** | Menolak `AS-PATH` dengan panjang `> 32` hops, `AS-PATH` mengandung jaringan *transit-free* (Tier-1) yang tidak semestinya, atau `NEXT_HOP` tidak sesuai IP Peering LAN anggota (*strict next-hop*). |
-| **Transparansi Penolakan** | Rute yang ditolak tidak langsung hilang tanpa jejak; alasan penolakan (`RPKI Invalid`, `IRR prefix not found`, `max-prefix`, dll.) dicatat dan dapat diperiksa secara terbuka di [Looking Glass `IIX-Sumbar`](https://portal.iix-sumbar.id/lg). |
+| **Transparansi Penolakan** | Rute yang ditolak tidak langsung hilang tanpa jejak; alasan penolakan (`RPKI Invalid`, `IRR prefix not found`, `max-prefix`, dll.) dicatat dan dapat diperiksa secara terbuka melalui **Looking Glass `IIX-Sumbar` (`Birdseye` Read-Only)** saat layanan produksi aktif. |
 
 ### 3.3 Rekomendasi Konfigurasi Sisi Router Member
 1. **Aktifkan Validasi RPKI di Router Sendiri:** Selain mengandalkan RPKI ROV di Route Server, anggota sangat dianjurkan mengaktifkan validasi RPKI lokal untuk sesi bilateral (*direct peering*).

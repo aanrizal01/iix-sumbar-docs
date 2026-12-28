@@ -15,7 +15,7 @@ Pending formal Route Server ASN and Peering LAN IPv4/IPv6 prefix allocation from
 | `<QUARANTINE_VLAN>` | `999` | `Euro-IX BCP` | Local per-node Quarantine VLAN for onboarding and post-incident audits |
 | `<PEERING_IPV4_PREFIX>` | `192.0.2.0/24` | `RFC 5737` | Production Peering LAN IPv4 prefix |
 | `<PEERING_IPV6_PREFIX>` | `2001:db8:100::/64` | `RFC 3849` | Production Peering LAN IPv6 prefix |
-| `RS1` (Node 1 — `Pekanbaru`, Phase 1 Pilot) | `192.0.2.253` / `2001:db8:100::253` | `RFC 5737` / `3849` | Route Server 1 Dual-Stack eBGP endpoint |
+| `RS1` (Node 1 — `Payakumbuh City`, Phase 1 Pilot) | `192.0.2.253` / `2001:db8:100::253` | `RFC 5737` / `3849` | Route Server 1 Dual-Stack eBGP endpoint |
 | `RS2` (Node 2 — `Padang City`) | `192.0.2.254` / `2001:db8:100::254` | `RFC 5737` / `3849` | Route Server 2 Dual-Stack eBGP endpoint |
 | RTBH Blackhole Next-Hop | `192.0.2.250` / `2001:db8:100::250` | `RFC 7999` | Discard next-hop (mapped to static ARP/ND MAC `02:00:de:ad:be:ef`) |
 
@@ -106,16 +106,17 @@ set protocols router-advertisement interface xe-0/0/0.0 no-managed-configuration
 # Do not enable protocols router-advertisement on the IXP peering interface
 ```
 
-### 2.4 Multi-Node Interconnection & Licensed Jartup Transport
-- Inter-node Layer 2 trunks (`Pekanbaru <-> Padang City`, as well as future expansion to central West Sumatra nodes such as `Bukittinggi` or `Payakumbuh`) run over licensed Jartup transport provisioned with `MTU >= 1600` bytes. Once the topology grows to `>= 3` active nodes or member scale exceeds operational thresholds, the fabric evolves to **EVPN-VXLAN with ARP/ND suppression** while the member-facing Peering LAN remains strictly **`MTU 1500`**.
+### 2.4 Multi-Node Interconnection & Intra-West Sumatra Dual-Path Ring
+- Inter-node Layer 2 trunks (`Payakumbuh City <-> Padang City` using the **West Sumatra Dual-Path Ring** design: Northern Ring via Bukittinggi/Padang Panjang `~3–5 ms` and Southern Ring via Batusangkar/Ombilin–Solok, ready for Node 3 `Bukittinggi`) run over licensed Jartup transport provisioned with `MTU >= 1600` bytes. Once the topology grows to `>= 3` active nodes, activates dual active-active rings, or exceeds member scale thresholds, the fabric evolves to **EVPN-VXLAN + BGP ECMP with ARP/ND suppression** while the member-facing Peering LAN remains strictly **`MTU 1500`**.
 - `VLAN 999` (*Quarantine VLAN*) is strictly **local to each node** and is never extended across inter-city trunks.
+- **Physical & LACP Standards:** Physical links must use **Single-Mode OS2 LC/UPC** fiber (`1000BASE-LX` / `10GBASE-LR` / `100GBASE-LR4`, never mixing APC/UPC or multimode). Multi-port upgrades require **IEEE 802.3ad LACP `Active` mode** while keeping `1 LAG = 1 MAC`.
 
 ---
 
 ## 3. Layer 3 Technical Standards & Routing Security (MANRS)
 
 ### 3.1 Active-Active HA Route Server Architecture
-- `IIX-Sumbar` operates **2 Route Servers in Active-Active mode**: **`RS1`** at Node 1 (`Pekanbaru`, Phase 1 Pilot) and **`RS2`** at Node 2 (`Padang City`).
+- `IIX-Sumbar` operates **2 Route Servers in Active-Active mode**: **`RS1`** at Node 1 (`Payakumbuh City`, Phase 1 Pilot) and **`RS2`** at Node 2 (`Padang City`).
 - Every member **must establish Dual-Stack (IPv4 and IPv6) eBGP sessions to both Route Servers** (`RS1` and `RS2`) for full redundancy and *provincial islanding* resilience.
 - **Transparent AS:** Route Servers do not prepend `<RS_ASN>` to the `AS-PATH` and preserve the advertising member's original `NEXT_HOP` (except for valid RTBH routes).
 - **Disable *Enforce First-AS*:** Because Route Servers operate in Transparent AS mode, member routers must disable `bgp enforce-first-as` (Cisco/FRR) or equivalent checks on sessions toward `RS1` and `RS2`.
@@ -132,7 +133,7 @@ set protocols router-advertisement interface xe-0/0/0.0 no-managed-configuration
 | **Bogon & Prefix-Length Guard** | Drops bogon/private ASNs, bogon IPs, the `IIX-Sumbar` Peering LAN prefix, default routes (`0.0.0.0/0`, `::/0`), and prefixes outside **`/8`–`/24` (IPv4)** or **`/12`–`/48` (IPv6)** (except authorized `/32` and `/128` RTBH routes). |
 | **Max-Prefix Enforcement** | Per-session prefix ceilings are automatically pulled from **PeeringDB** (`info_prefixes4` / `info_prefixes6`) with an operational margin. Exceeding the limit triggers controlled session blocking to protect peer routers. |
 | **AS-PATH Hygiene** | Rejects `AS-PATH` lengths `> 32` hops, unexpected transit-free (Tier-1) ASNs, or non-matching `NEXT_HOP` addresses (*strict next-hop*). |
-| **Rejection Transparency** | Rejected routes retain their rejection reason (`RPKI Invalid`, `IRR prefix not found`, `max-prefix`, etc.) and can be inspected publicly in the [`IIX-Sumbar` Looking Glass](https://portal.iix-sumbar.id/lg). |
+| **Rejection Transparency** | Rejected routes retain their rejection reason (`RPKI Invalid`, `IRR prefix not found`, `max-prefix`, etc.) and are exposed publicly via the **`IIX-Sumbar` Looking Glass (`Birdseye` Read-Only)** once production services go live. |
 
 ### 3.3 Member-Side Configuration Recommendations
 1. **Enable Local RPKI Validation:** Beyond Route Server ROV, members are strongly encouraged to validate RPKI locally for direct bilateral peering sessions.
