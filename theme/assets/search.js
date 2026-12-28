@@ -1,13 +1,35 @@
 (function () {
   "use strict";
 
-  // 1. Mobile navigation toggle (tanpa modal overlay)
+  // 1. Mobile slide-over drawer toggle (mendukung klik luar & tombol Escape)
   var toggleBtn = document.getElementById("nav-toggle");
   var sidebar = document.getElementById("sidebar");
+  var backdrop = document.getElementById("nav-backdrop");
+
+  function setDrawerOpen(open) {
+    if (!toggleBtn || !sidebar) return;
+    sidebar.classList.toggle("is-open", open);
+    toggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (backdrop) {
+      backdrop.classList.toggle("is-open", open);
+      backdrop.hidden = !open;
+    }
+  }
+
   if (toggleBtn && sidebar) {
     toggleBtn.addEventListener("click", function () {
-      var open = sidebar.classList.toggle("is-open");
-      toggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      setDrawerOpen(!sidebar.classList.contains("is-open"));
+    });
+    if (backdrop) {
+      backdrop.addEventListener("click", function () {
+        setDrawerOpen(false);
+      });
+    }
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && sidebar.classList.contains("is-open")) {
+        setDrawerOpen(false);
+        toggleBtn.focus();
+      }
     });
   }
 

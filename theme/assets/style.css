@@ -610,6 +610,10 @@ a:hover {
   color: var(--text-muted);
 }
 
+.nav-backdrop {
+  display: none;
+}
+
 /* --- Responsive Breakpoints --- */
 @media (max-width: 1180px) {
   .layout {
@@ -643,15 +647,41 @@ a:hover {
 
   .sidebar {
     display: none;
-    position: static;
-    height: auto;
-    border-right: 0;
-    border-bottom: 1px solid var(--border);
-    padding: 16px 20px 20px;
+    position: fixed;
+    top: var(--topbar-h);
+    left: 0;
+    bottom: 0;
+    width: min(300px, 86vw);
+    height: calc(100vh - var(--topbar-h));
+    z-index: 40;
+    border-right: 1px solid var(--border-strong);
+    border-bottom: 0;
+    background-color: var(--bg-subtle);
+    padding: 16px 16px 28px;
+    overflow-y: auto;
   }
 
   .sidebar.is-open {
     display: block;
+  }
+
+  .nav-backdrop {
+    position: fixed;
+    top: var(--topbar-h);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 35;
+    background-color: rgba(15, 23, 42, 0.35);
+  }
+
+  .nav-backdrop.is-open {
+    display: block;
+  }
+
+  .nav-toggle[aria-expanded="true"] {
+    border-color: var(--accent);
+    color: var(--accent);
   }
 
   .content {
